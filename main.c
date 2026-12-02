@@ -22,11 +22,24 @@ int main() {
         return 1;
     }
 
+    if (num_subjects <= 0 || num_subjects > 20){
+        printf("Invalid number of subjects!\n");
+        return 1;
+    }
+    
     for (i = 0; i < num_subjects; i++) {
         printf("Enter grade for subject %d: ", i + 1);
         scanf("%d", &grades[i]);
         
         sum = sum + grades[i];
+        
+        if (grades[i] >= 50) {
+            printf("   -> Subject %d: Passed\n", i + 1);
+        
+        } else {
+            printf("   -> Subject %d: Failed\n", i + 1);
+        }
+
     }
 
     average = (float)sum / num_subjects;
